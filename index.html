@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>8♾️8 — THE SEASON · The Museum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --wall:#f4efe4; --wall-2:#ece4d2; --ink:#1c1a14; --ink-soft:#4c4636;
+        --gold:#9a7b1e; --gold-bright:#b8912a; --gold-line:#c8ab5e;
+        --panel:#fffdf6; --panel-line:#ddd0ab;
+        --teal:#0e6e64; --royal:#1d4e9e;
+        --shadow:0 18px 44px rgba(28,22,6,.18);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --wall:#0a0c11; --wall-2:#10131c; --ink:#f0e9d6; --ink-soft:#bdb49a;
+          --gold:#d4af37; --gold-bright:#e9c860; --gold-line:#8a7433;
+          --panel:#141824; --panel-line:#2c3350;
+          --teal:#2fd3c0; --royal:#6ea8ff;
+          --shadow:0 18px 44px rgba(0,0,0,.55);
+          color-scheme: dark;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0; background:var(--wall); color:var(--ink);
+        font-family:"EB Garamond", Georgia, "Times New Roman", serif;
+        font-size:1.13rem; line-height:1.55;
+      }
+      h1,h2,h3,.display{font-family:"Cinzel", Georgia, serif; letter-spacing:.02em; line-height:1.12; margin:0}
+      a{color:var(--royal)}
+      img{display:block; max-width:100%}
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative; isolation:isolate; color:#f5edd8; overflow:hidden; background:#07080d}
+      .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; z-index:-2}
+      .hero::after{content:""; position:absolute; inset:0; z-index:-1;
+        background:linear-gradient(180deg, rgba(5,6,10,.58) 0%, rgba(5,6,10,.34) 38%, rgba(5,6,10,.88) 100%)}
+      .hero-inner{max-width:1060px; margin:0 auto; padding:4.2rem 1.25rem 3.4rem; text-align:center}
+      .hero .mark{font-family:"Cinzel",serif; font-size:clamp(3.4rem,11vw,6.2rem); font-weight:800; color:#e9c860;
+        text-shadow:0 4px 30px rgba(0,0,0,.6); letter-spacing:.04em}
+      .hero h1{font-size:clamp(1.7rem,5.4vw,2.9rem); font-weight:700; margin-top:.4rem}
+      .hero .sub{font-size:clamp(1.05rem,3vw,1.35rem); font-style:italic; color:#e8dfc6; max-width:640px; margin:1rem auto 0}
+      .hero .rule{width:120px; height:2px; background:linear-gradient(90deg,transparent,#d4af37,transparent); margin:1.4rem auto}
+      .hero-ctas{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:1.2rem}
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+        min-height:48px; padding:.65rem 1.35rem; border-radius:999px; text-decoration:none;
+        font-family:"Cinzel",serif; font-weight:700; font-size:.95rem; letter-spacing:.05em;
+        border:1px solid #d4af37; cursor:pointer;
+      }
+      .btn-gold{background:linear-gradient(180deg,#e9c860,#c49a2a); color:#221a04}
+      .btn-ghost{background:rgba(10,10,14,.35); color:#f5edd8; border-color:rgba(233,200,96,.75)}
+      .hero .meta{margin-top:1.6rem; font-size:.98rem; color:#cfc5a6; letter-spacing:.14em; text-transform:uppercase; font-family:"Cinzel",serif; font-size:.78rem}
+
+      /* ---------- Sections ---------- */
+      main{max-width:1180px; margin:0 auto; padding:0 1.25rem}
+      section{padding:3.2rem 0 .6rem}
+      .sec-head{text-align:center; max-width:720px; margin:0 auto 1.8rem}
+      .sec-head h2{font-size:clamp(1.55rem,4.4vw,2.3rem); font-weight:700}
+      .sec-head h2 .gold{color:var(--gold)}
+      .sec-head p{color:var(--ink-soft); margin:.7rem auto 0; font-size:1.12rem}
+      .sec-rule{width:84px; height:2px; background:linear-gradient(90deg,transparent,var(--gold-line),transparent); margin:1rem auto 0}
+
+      /* ---------- Front-page highlight ---------- */
+      .highlight{padding-top:2.6rem}
+      .hl-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:1.1rem; align-items:start}
+      @media (max-width:860px){ .hl-grid{grid-template-columns:1fr} }
+      .buddy{
+        background:var(--panel); border:2px solid var(--gold-line); border-radius:16px;
+        padding:1.5rem 1.5rem 1.6rem; box-shadow:var(--shadow);
+      }
+      .buddy .house{font-family:"Cinzel",serif; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700}
+      .buddy h3{font-size:clamp(1.7rem,4.5vw,2.3rem); margin:.4rem 0 .25rem}
+      .buddy .artist{font-style:italic; color:var(--ink-soft); margin:0 0 .7rem}
+      .buddy p{margin:.45rem 0}
+      .buddy .facts{font-size:.98rem; color:var(--ink-soft)}
+      .buddy .actions{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem}
+      /* Film player: the Buddy Crawford music video, live on the front page. */
+      .buddy-film{
+        margin-top:1.1rem; border-radius:12px; overflow:hidden;
+        background:#000; border:2px solid var(--gold-line);
+        max-width:480px; margin-left:auto; margin-right:auto;
+      }
+      .buddy-film video{width:100%; display:block; aspect-ratio:2/3; object-fit:contain; background:#000}
+      .film-caption{text-align:center; margin-top:1.1rem}
+      .film-caption .film-title{font-family:"Cinzel",serif; font-weight:800; font-size:clamp(1.25rem,3.6vw,1.65rem); letter-spacing:.04em; line-height:1.2}
+      .film-caption .film-line{color:var(--ink-soft); font-size:1.05rem; margin-top:.35rem}
+      .film-caption .actions{justify-content:center}
+      .hl-side{display:grid; gap:1.1rem}
+
+      /* ---------- Listening room ---------- */
+      .listen-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem}
+      @media (max-width:760px){ .listen-grid{grid-template-columns:1fr} }
+      .record{
+        background:var(--panel); border:1px solid var(--panel-line); border-radius:14px;
+        padding:1.4rem 1.4rem 1.5rem; box-shadow:var(--shadow);
+      }
+      .record .house{font-family:"Cinzel",serif; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700}
+      .record h3{font-size:1.45rem; margin:.45rem 0 .3rem}
+      .record .artist{font-style:italic; color:var(--ink-soft); margin:0 0 .7rem}
+      .record p{margin:.45rem 0}
+      .record .facts{font-size:.98rem; color:var(--ink-soft)}
+      .record .actions{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem}
+      .btn-solid{background:var(--gold-bright); color:#fffdf4; border-color:var(--gold-bright)}
+      @media (prefers-color-scheme: dark){ .btn-solid{color:#221a04} }
+      .btn-line{background:transparent; color:var(--ink); border-color:var(--gold-line)}
+      .video-wrap{position:relative; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#000; border:1px solid var(--panel-line); margin-top:.9rem}
+      .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+      .watch-link{display:inline-flex; align-items:center; min-height:40px; margin-top:.55rem; font-size:1rem}
+
+      /* ---------- Nas & Chais — Declaration ---------- */
+      .declaration-panel{
+        max-width:920px; margin:0 auto; background:var(--panel);
+        border:2px solid var(--gold-line); border-radius:16px;
+        padding:1.9rem 1.7rem 1.7rem; box-shadow:var(--shadow); text-align:center;
+      }
+      .declaration-panel .house{font-family:"Cinzel",serif; font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700}
+      .declaration-panel .quote{
+        font-family:"Cinzel",serif; font-weight:700;
+        font-size:clamp(1.35rem,3.8vw,1.95rem); line-height:1.3; margin:.8rem auto .6rem; max-width:720px;
+      }
+      .declaration-panel .quote .gold{color:var(--gold)}
+      .declaration-panel .attrib{color:var(--ink-soft); font-style:italic; margin:0}
+      .decl-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.4rem; text-align:left}
+      @media (max-width:680px){ .decl-grid{grid-template-columns:1fr} }
+      .decl-card{border:1px solid var(--panel-line); border-radius:12px; padding:1.15rem 1.2rem 1.2rem; background:var(--wall)}
+      .decl-card .who{font-family:"Cinzel",serif; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:700}
+      .decl-card h3{font-size:1.3rem; margin:.35rem 0 .4rem}
+      .decl-card p{margin:.35rem 0; color:var(--ink-soft); font-size:1.02rem}
+      .decl-card p strong{color:var(--ink)}
+      .blast-line{margin-top:1.4rem; padding-top:1.1rem; border-top:1px solid var(--panel-line); color:var(--ink-soft); font-size:1.02rem}
+      .blast-line strong{color:var(--ink)}
+
+      /* ---------- Galleries ---------- */
+      .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:1rem}
+      @media (max-width:980px){ .gallery{grid-template-columns:repeat(3,1fr)} }
+      @media (max-width:680px){ .gallery{grid-template-columns:repeat(2,1fr); gap:.7rem} }
+      figure.plate{margin:0; background:var(--panel); border:1px solid var(--panel-line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+      figure.plate button{all:unset; display:block; width:100%; cursor:zoom-in}
+      figure.plate button:focus-visible{outline:3px solid var(--gold-bright); outline-offset:-3px}
+      figure.plate img{width:100%; aspect-ratio:3/4.4; object-fit:cover}
+      figcaption{padding:.75rem .85rem .9rem}
+      figcaption .no{font-family:"Cinzel",serif; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:700}
+      figcaption .t{display:block; font-family:"Cinzel",serif; font-weight:700; font-size:1.02rem; margin-top:.25rem; line-height:1.25}
+      figcaption .d{display:block; color:var(--ink-soft); font-size:.97rem; margin-top:.3rem; line-height:1.4}
+
+      /* ---------- Coins ---------- */
+      .coins{display:grid; grid-template-columns:repeat(5,1fr); gap:1rem}
+      @media (max-width:980px){ .coins{grid-template-columns:repeat(3,1fr)} }
+      @media (max-width:560px){ .coins{grid-template-columns:repeat(2,1fr); gap:.7rem} }
+      .coin{background:var(--panel); border:1px solid var(--panel-line); border-radius:12px; padding:1rem .8rem 1.05rem; text-align:center; box-shadow:var(--shadow)}
+      .coin img{width:78%; margin:0 auto; aspect-ratio:1; object-fit:contain}
+      .coin .no{font-family:"Cinzel",serif; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-top:.6rem}
+      .coin .t{font-family:"Cinzel",serif; font-weight:700; font-size:.95rem; margin-top:.2rem; line-height:1.3}
+      .seal-line{text-align:center; color:var(--ink-soft); margin-top:1.3rem; font-size:1.05rem}
+      .seal-line strong{color:var(--ink)}
+
+      /* ---------- Links Hall ---------- */
+      .link-group{margin:0 auto 1.6rem; max-width:900px}
+      .link-group h3{font-size:1.15rem; text-align:center; color:var(--gold); margin-bottom:.8rem}
+      .link-rows{list-style:none; margin:0; padding:0; background:var(--panel); border:1px solid var(--panel-line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+      .link-rows li{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.35rem 1rem; border-bottom:1px solid var(--panel-line)}
+      .link-rows li:last-child{border-bottom:0}
+      .link-rows .nm{font-size:1.05rem; padding:.45rem 0}
+      .link-rows a{font-family:ui-monospace, Menlo, Consolas, monospace; font-size:.86rem; white-space:normal; overflow-wrap:anywhere; text-align:right; display:inline-flex; align-items:center; min-height:40px; text-decoration:none}
+      @media (max-width:560px){ .link-rows a{text-align:left} }
+      .link-rows a:hover{text-decoration:underline}
+      .pending{font-family:"Cinzel",serif; font-size:.72rem; font-weight:700; letter-spacing:.18em; color:var(--ink-soft); border:1px solid var(--panel-line); border-radius:999px; padding:.35rem .8rem; white-space:nowrap}
+      @media (max-width:560px){ .link-rows li{flex-direction:column; align-items:flex-start; gap:.1rem; padding:.5rem 1rem} .link-rows .nm{padding:.2rem 0 0} }
+
+      /* ---------- Vault ---------- */
+      .vault-feature{max-width:900px; margin:0 auto 1.2rem; background:var(--panel); border:1px solid var(--panel-line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
+      .vault-feature video, .motion-card video{width:100%; display:block; background:#000; aspect-ratio:16/9; object-fit:cover}
+      .vault-feature .cap, .motion-card .cap{padding:.9rem 1.1rem 1.05rem}
+      .cap .t{font-family:"Cinzel",serif; font-weight:700; font-size:1.08rem}
+      .cap .d{color:var(--ink-soft); font-size:1rem; margin-top:.2rem}
+      .motion-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; max-width:1180px; margin:0 auto}
+      @media (max-width:860px){ .motion-grid{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:560px){ .motion-grid{grid-template-columns:1fr} }
+      .motion-card{background:var(--panel); border:1px solid var(--panel-line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow)}
+      .motion-card video{aspect-ratio:4/3}
+      .vault-wall{display:grid; grid-template-columns:repeat(8,1fr); gap:.5rem; max-width:1180px; margin:0 auto}
+      @media (max-width:860px){ .vault-wall{grid-template-columns:repeat(4,1fr)} }
+      .vault-wall button{all:unset; cursor:zoom-in; border-radius:8px; overflow:hidden; border:1px solid var(--panel-line)}
+      .vault-wall button:focus-visible{outline:3px solid var(--gold-bright)}
+      .vault-wall img{width:100%; aspect-ratio:3/4.2; object-fit:cover}
+      .vault-sub{font-family:"Cinzel",serif; text-align:center; font-size:1.05rem; letter-spacing:.06em; margin:2rem 0 .9rem; color:var(--ink)}
+
+      /* ---------- Footer ---------- */
+      footer{margin-top:3.6rem; background:var(--wall-2); border-top:1px solid var(--panel-line)}
+      .foot-inner{max-width:1180px; margin:0 auto; padding:2.4rem 1.25rem 2.8rem; text-align:center}
+      .foot-inner .big{font-family:"Cinzel",serif; font-size:1.6rem; font-weight:800; color:var(--gold)}
+      .foot-inner p{color:var(--ink-soft); margin:.6rem auto 0; max-width:620px}
+      .foot-links{display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; justify-content:center; margin-top:1.1rem}
+      .foot-links a{display:inline-flex; align-items:center; min-height:40px}
+
+      /* ---------- Lightbox ---------- */
+      .lightbox{position:fixed; inset:0; z-index:60; background:rgba(4,5,9,.94); display:none; flex-direction:column; align-items:center; justify-content:center; padding:1rem}
+      .lightbox.open{display:flex}
+      .lightbox img{max-width:min(94vw,880px); max-height:74vh; object-fit:contain; border:6px solid #c8ab5e; border-radius:4px; background:#000}
+      .lb-cap{color:#f0e9d6; text-align:center; margin-top:1rem; max-width:640px}
+      .lb-cap .t{font-family:"Cinzel",serif; font-weight:700; font-size:1.2rem}
+      .lb-cap .d{color:#bdb49a; font-size:1rem; margin-top:.25rem}
+      .lb-bar{display:flex; gap:.6rem; margin-top:1.1rem}
+      .lb-bar button{
+        min-width:52px; min-height:48px; padding:.5rem 1rem; border-radius:999px; cursor:pointer;
+        background:rgba(255,255,255,.08); color:#f5edd8; border:1px solid rgba(233,200,96,.7);
+        font-family:"Cinzel",serif; font-weight:700; font-size:.9rem;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+      <img class="bg" src="assets/img-eb776991f0.jpg" alt="The museum gallery wall: the Season's portraits in gold frames around Nas's central portrait, the crystal sphere above and the founder's 8∞8 court on the steps below" />
+      <div class="hero-inner">
+        <div class="mark">8&infin;8</div>
+        <h1>THE SEASON &middot; The Museum</h1>
+        <p class="sub">&ldquo;Your arms too short to box with God.&rdquo; Nas in the blue headgear, painted in the manners of Basquiat, Da Vinci and Picasso &mdash; the founder's own plates hung beside the museum plates, every coin, and the music that walks these halls, combined in one house.</p>
+        <div class="rule"></div>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#highlight">Front Page Highlight &mdash; Buddy Crawford</a>
+          <a class="btn btn-ghost" href="https://vyd.co/ChaisTheGreatAcStateOfMindFreestyle" target="_blank" rel="noopener">Presave &mdash; AC State of Mind</a>
+          <a class="btn btn-ghost" href="#galleries">Enter the Galleries</a>
+          <a class="btn btn-ghost" href="#nas-chais">Nas &amp; Chais &mdash; Proceeds Declaration</a>
+        </div>
+        <p class="meta">XLVIIIblocks &middot; ScrollVerse &middot; SCROLL VERSE LLC</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= FRONT PAGE HIGHLIGHT ================= -->
+      <section id="highlight" class="highlight" aria-labelledby="highlight-h">
+        <div class="sec-head">
+          <h2 id="highlight-h">Front Page <span class="gold">Highlight</span></h2>
+          <p>Buddy Crawford takes the front page &mdash; standing beside the Nas records that named the stance and the house records that answer them.</p>
+          <div class="sec-rule"></div>
+        </div>
+
+        <div class="hl-grid">
+          <article class="buddy">
+            <div class="house">The Highlight &middot; Track 7</div>
+            <h3>Buddy Crawford</h3>
+            <p class="artist">Chais the Great &middot; XLVIIIblocks</p>
+            <p>The Season's own record, front and center. <strong>Buddy Crawford</strong> is track 7 on <em>The Goat You Just Met</em> &mdash; and its full music video, fused from the Season plates and motion cuts, headlines this front page. Press play.</p>
+            <p class="facts">From the album <em>The Goat You Just Met</em> &middot; Album #306319 &middot; BRED Distro / Vydia</p>
+            <div class="buddy-film" data-film-slot="buddy-crawford">
+              <div class="buddy-film" data-film-slot="buddy-crawford"><img src="assets/img-1b28d63eef.jpg" alt="Buddy Crawford — the Court Champion plate" style="width:100%;height:auto;display:block"><div style="position:relative;padding-top:56.25%;margin-top:12px"><iframe src="https://www.youtube.com/embed/mVE6l2s25pE" title="BUDDY CRAWFORD — Chais the great (Extended Cut)" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="cap"><span class="t">BUDDY CRAWFORD — Chais the great (Extended Cut)</span> <a href="https://www.youtube.com/watch?v=mVE6l2s25pE" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p></div>
+            </div>
+            <div class="film-caption">
+              <div class="film-title">BUDDY CRAWFORD &mdash; Chais the great</div>
+              <p class="film-line">Track 7 of THE GOAT YOU JUST MET &middot; the whole 8&infin;8 Season in motion</p>
+              <div class="actions">
+                <a class="btn btn-solid" href="https://vyd.co/TheGoatYouJustMet" target="_blank" rel="noopener">ALBUM LINK &middot; vyd.co/TheGoatYouJustMet</a>
+              </div>
+            </div>
+          </article>
+
+          <div class="hl-side">
+            <article class="record">
+              <div class="house">The Lineage &middot; New York</div>
+              <h3>N.Y. State of Mind</h3>
+              <p class="artist">Nas &middot; from <em>Illmatic</em></p>
+              <p>The original state of mind &mdash; the record the Season answers.</p>
+              <div class="actions">
+                <a class="btn btn-line" href="https://youtu.be/hI8A14Qcv68?is=N3Ne8WGsv1nswn6G" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+            </article>
+
+            <article class="record">
+              <div class="house">The Lineage &middot; The Album</div>
+              <h3>It Was Written</h3>
+              <p class="artist">Nas &middot; the 1996 album</p>
+              <p>The second chapter of the lineage, hung in the same room.</p>
+              <div class="actions">
+                <a class="btn btn-line" href="https://youtu.be/jcdHEfX6iTw?is=rvXuutXIvLGYmwff" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+            </article>
+
+            <article class="record">
+              <div class="house">The House Record &middot; Atlantic City</div>
+              <h3>AC State of Mind</h3>
+              <p class="artist">Chais the Great &middot; XLVIIIblocks</p>
+              <p>The anthem of the house &mdash; Atlantic City answering New York.</p>
+              <div class="actions">
+                <a class="btn btn-solid" href="https://vyd.co/ChaisTheGreatAcStateOfMindFreestyle" target="_blank" rel="noopener">Smart Link &mdash; Presave Now</a>
+                <a class="btn btn-line" href="https://facebook.com/reel/2058318781497863/" target="_blank" rel="noopener">Watch the Film</a>
+              </div>
+            </article>
+
+            <article class="record">
+              <div class="house">The House Album</div>
+              <h3>The Goat You Just Met</h3>
+              <p class="artist">Chais the Great &middot; XLVIIIblocks</p>
+              <p>The album Buddy Crawford lives on &mdash; the full record, one door.</p>
+              <div class="actions">
+                <a class="btn btn-solid" href="https://vyd.co/TheGoatYouJustMet" target="_blank" rel="noopener">Smart Link &mdash; The Album</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LISTENING ROOM ================= -->
+      <section id="listen" aria-labelledby="listen-h">
+        <div class="sec-head">
+          <h2 id="listen-h">The <span class="gold">Listening Room</span></h2>
+          <p>Two coasts, one stance. The house records play beside the record that named the stance &mdash; Atlantic City answering New York, in the same room.</p>
+          <div class="sec-rule"></div>
+        </div>
+
+        <div class="listen-grid">
+          <article class="record">
+            <div class="house">The House Record &middot; Atlantic City</div>
+            <h3>AC State of Mind</h3>
+            <p class="artist">Chais the Great &middot; XLVIIIblocks</p>
+            <p>The anthem of the house &mdash; Atlantic City in the stance of the Season. The song lands Wednesday 23 December 2026; the presave is open now, playable at the drop.</p>
+            <p class="facts">Release #2803867 &middot; ISRC QZS7J2608655 &middot; The Extended Cut film rides with the record.</p>
+            <div class="actions">
+              <a class="btn btn-solid" href="https://vyd.co/ChaisTheGreatAcStateOfMindFreestyle" target="_blank" rel="noopener">Smart Link &mdash; Presave Now</a>
+              <a class="btn btn-line" href="https://facebook.com/reel/2058318781497863/" target="_blank" rel="noopener">Watch the Film</a>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="house">The House Album</div>
+            <h3>The Goat You Just Met</h3>
+            <p class="artist">Chais the Great &middot; XLVIIIblocks</p>
+            <p>The album the Season's coins were struck from &mdash; home of &ldquo;Cool,&rdquo; &ldquo;Penny for Your Thoughts,&rdquo; and the front-page highlight &ldquo;Buddy Crawford&rdquo; (track 7). The full record, one door.</p>
+            <p class="facts">Album #306319 &middot; BRED Distro / Vydia</p>
+            <div class="actions">
+              <a class="btn btn-solid" href="https://vyd.co/TheGoatYouJustMet" target="_blank" rel="noopener">Smart Link &mdash; The Album</a>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="house">The Lineage &middot; New York</div>
+            <h3>N.Y. State of Mind</h3>
+            <p class="artist">Nas &middot; from <em>Illmatic</em></p>
+            <p>The original state of mind &mdash; the record the Season answers. Official audio, straight from Nas's channel.</p>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube-nocookie.com/embed/hI8A14Qcv68" title="Nas — N.Y. State of Mind (Official Audio)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <a class="watch-link" href="https://youtu.be/hI8A14Qcv68?is=N3Ne8WGsv1nswn6G" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </article>
+
+          <article class="record">
+            <div class="house">The Lineage &middot; The Album</div>
+            <h3>It Was Written</h3>
+            <p class="artist">Nas &middot; the 1996 album</p>
+            <p>The second chapter of the lineage, hung in the same room &mdash; the album this museum's gold medallion and pharaoh plates bow to.</p>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube-nocookie.com/embed/jcdHEfX6iTw" title="Nas — It Was Written" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <a class="watch-link" href="https://youtu.be/jcdHEfX6iTw?is=rvXuutXIvLGYmwff" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= NAS & CHAIS — THE WEBSITE ARTIFACT & PROCEEDS DECLARATION ================= -->
+      <section id="nas-chais" aria-labelledby="nas-chais-h">
+        <div class="sec-head">
+          <h2 id="nas-chais-h">Nas &amp; Chais &mdash; <span class="gold">The Website Artifact</span></h2>
+          <p>This museum is the Nas &amp; Chais website artifact &mdash; one house where the lineage and the house record stand side by side: Nas's records in the Listening Room, Chais's plates, coins and films in the galleries, each honored in its own right.</p>
+          <div class="sec-rule"></div>
+        </div>
+
+        <div class="declaration-panel">
+          <div class="house">The Proceeds Declaration &middot; By the Founder's Word &middot; 22 December 2026</div>
+          <p class="quote">&ldquo;I accept &mdash; all proceeds for <span class="gold">Nas</span> work to <span class="gold">Nas</span>. All mine to me.&rdquo;</p>
+          <p class="attrib">&mdash; Chais the Great, founder &middot; SCROLL VERSE LLC &middot; XLVIIIblocks</p>
+
+          <div class="decl-grid">
+            <div class="decl-card">
+              <div class="who">Nas &mdash; The Lineage</div>
+              <h3>All Proceeds for Nas Work to Nas</h3>
+              <p><strong>N.Y. State of Mind</strong>, <strong>It Was Written</strong>, and every Nas record, video and likeness presented in this museum remain Nas's work. All proceeds for Nas's work go to Nas.</p>
+            </div>
+            <div class="decl-card">
+              <div class="who">Chais the Great &mdash; The House</div>
+              <h3>All Mine to Me</h3>
+              <p><strong>AC State of Mind</strong>, <strong>Buddy Crawford</strong>, <em>The Goat You Just Met</em>, the Season plates, coins and films are Chais's work. All proceeds for Chais's work go to Chais &mdash; SCROLL VERSE LLC / XLVIIIblocks.</p>
+            </div>
+          </div>
+
+          <p class="blast-line"><strong>Master Blast:</strong> This declaration rides the Master Blast with this artifact &mdash; and with all our new website artifacts &mdash; so the same word stands on every house it reaches: Nas's to Nas, Chais's to Chais.</p>
+        </div>
+      </section>
+
+      <!-- ================= GALLERY I ================= -->
+      <section id="galleries" aria-labelledby="gal1-h">
+        <div class="sec-head">
+          <h2 id="gal1-h">Gallery I &mdash; <span class="gold">The Founder Plates</span></h2>
+          <p>The eight plates of record, struck by the founder's own hand. Tap any plate to stand in front of it.</p>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="gallery" id="gallery-founder"></div>
+      </section>
+
+      <!-- ================= GALLERY II ================= -->
+      <section aria-labelledby="gal2-h">
+        <div class="sec-head">
+          <h2 id="gal2-h">Gallery II &mdash; <span class="gold">The Museum Plates</span></h2>
+          <p>Nas enthroned at the center of the house &mdash; the gallery wall, the pedestal, the two kings, the coin, the pharaoh, and the masters framed on the wall.</p>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="gallery" id="gallery-museum"></div>
+      </section>
+
+      <!-- ================= COINS ================= -->
+      <section aria-labelledby="coins-h">
+        <div class="sec-head">
+          <h2 id="coins-h">The <span class="gold">Coin Cabinet</span></h2>
+          <p>The reverses struck for the set &mdash; one for each numbered piece, and one for the surprise.</p>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="coins" id="coins"></div>
+        <p class="seal-line">The Season set: <strong>designed + sealed &middot; 0 minted</strong> &middot; Issuer: SCROLL VERSE LLC &middot; Inscription on every piece: <strong>YOUR ARMS TOO SHORT TO BOX WITH GOD</strong></p>
+      </section>
+      <!-- ================= THE LINKS HALL ================= -->
+      <section id="links" aria-labelledby="links-h">
+        <div class="sec-head">
+          <h2 id="links-h">The <span class="gold">Links Hall</span></h2>
+          <p>The whole wall of doors, called into one hall &mdash; every ScrollVerse smart link on the house record: <strong>77 live links</strong> across 78 entries. The one entry with no link on record stands as PENDING &mdash; nothing invented, nothing filled in.</p>
+          <div class="sec-rule"></div>
+        </div>
+        <div class="link-group">
+          <h3>The Fifteen — 28 Dec 2026 · 15 links</h3>
+          <ul class="link-rows">
+            <li><span class="nm">On My Grind — Chais The Great feat. Jaisun &amp; King Toro</span><a href="https://vyd.co/ChaisTheGreatOnMyGrind" target="_blank" rel="noopener">vyd.co/ChaisTheGreatOnMyGrind &#8599;</a></li>
+            <li><span class="nm">Free Leef — Chais The Great</span><a href="https://vyd.co/FreeLeef" target="_blank" rel="noopener">vyd.co/FreeLeef &#8599;</a></li>
+            <li><span class="nm">Song Cry — Chais The Great</span><a href="https://vyd.co/ChaisTheGreatSongCry" target="_blank" rel="noopener">vyd.co/ChaisTheGreatSongCry &#8599;</a></li>
+            <li><span class="nm">Full Profit — Chais The Great feat. Platinum P &amp; Good1Deep</span><a href="https://vyd.co/FullProfit" target="_blank" rel="noopener">vyd.co/FullProfit &#8599;</a></li>
+            <li><span class="nm">Pain — Chais The Great feat. Kizzy, Platinum P &amp; Rizz Burna</span><a href="https://vyd.co/ChaisTheGreatPain" target="_blank" rel="noopener">vyd.co/ChaisTheGreatPain &#8599;</a></li>
+            <li><span class="nm">Taking Over — Chais The Great</span><a href="https://vyd.co/ChaisTheGreatTakingOver" target="_blank" rel="noopener">vyd.co/ChaisTheGreatTakingOver &#8599;</a></li>
+            <li><span class="nm">Never Seen That — Chais The Great feat. Jaisun &amp; King Toro</span><a href="https://vyd.co/NeverSeenThat" target="_blank" rel="noopener">vyd.co/NeverSeenThat &#8599;</a></li>
+            <li><span class="nm">Hopeless — Chais The Great feat. Famous Vet</span><a href="https://vyd.co/ChaisTheGreatHopeless" target="_blank" rel="noopener">vyd.co/ChaisTheGreatHopeless &#8599;</a></li>
+            <li><span class="nm">For Nothing Freestyle — Chais The Great feat. NRL Saan</span><a href="https://vyd.co/ForNothingFreestyle" target="_blank" rel="noopener">vyd.co/ForNothingFreestyle &#8599;</a></li>
+            <li><span class="nm">The Real You — Chais The Great feat. NRL Saan</span><a href="https://vyd.co/ChaisTheGreatTheRealYou" target="_blank" rel="noopener">vyd.co/ChaisTheGreatTheRealYou &#8599;</a></li>
+            <li><span class="nm">Mobb Shit — Chais The Great feat. NRL Saan</span><a href="https://vyd.co/MobbShit" target="_blank" rel="noopener">vyd.co/MobbShit &#8599;</a></li>
+            <li><span class="nm">No Interview — Chais The Great feat. NRL Saan &amp; Mally Flipshit</span><a href="https://vyd.co/NoInterview" target="_blank" rel="noopener">vyd.co/NoInterview &#8599;</a></li>
+            <li><span class="nm">We Don’t Need No Help — Chais The Great feat. Jaisun &amp; King Toro</span><a href="https://vyd.co/WeDontNeedNoHelp" target="_blank" rel="noopener">vyd.co/WeDontNeedNoHelp &#8599;</a></li>
+            <li><span class="nm">Un-mix-free-style-truly — Chais The Great</span><a href="https://vyd.co/Un-mix-free-style-truly" target="_blank" rel="noopener">vyd.co/Un-mix-free-style-truly &#8599;</a></li>
+            <li><span class="nm">Straight Like That — Chais The Great feat. Platinum P</span><a href="https://vyd.co/StraightLikeThat" target="_blank" rel="noopener">vyd.co/StraightLikeThat &#8599;</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h3>Singles &amp; Films · 30 links</h3>
+          <ul class="link-rows">
+            <li><span class="nm">Bama</span><a href="https://vyd.co/Bama" target="_blank" rel="noopener">vyd.co/Bama &#8599;</a></li>
+            <li><span class="nm">Ghetto Gospel</span><a href="https://vyd.co/ChaisTheGreatGhettoGospel" target="_blank" rel="noopener">vyd.co/ChaisTheGreatGhettoGospel &#8599;</a></li>
+            <li><span class="nm">Throwing Stones</span><a href="https://vyd.co/ChaisTheGreatThrowingStones" target="_blank" rel="noopener">vyd.co/ChaisTheGreatThrowingStones &#8599;</a></li>
+            <li><span class="nm">Mac &amp; Cheese</span><a href="https://vyd.co/MacCheese" target="_blank" rel="noopener">vyd.co/MacCheese &#8599;</a></li>
+            <li><span class="nm">No Recipe</span><a href="https://vyd.co/NoRecipe" target="_blank" rel="noopener">vyd.co/NoRecipe &#8599;</a></li>
+            <li><span class="nm">Pnb Rock Vibes</span><a href="https://vyd.co/PnbRockVibes" target="_blank" rel="noopener">vyd.co/PnbRockVibes &#8599;</a></li>
+            <li><span class="nm">Walk It Talk It</span><a href="https://vyd.co/WalkItTalkIt" target="_blank" rel="noopener">vyd.co/WalkItTalkIt &#8599;</a></li>
+            <li><span class="nm">VICTORY</span><a href="https://vyd.co/ChaisTheGreatVictory" target="_blank" rel="noopener">vyd.co/ChaisTheGreatVictory &#8599;</a></li>
+            <li><span class="nm">Promise Land</span><a href="https://vyd.co/PromiseLand" target="_blank" rel="noopener">vyd.co/PromiseLand &#8599;</a></li>
+            <li><span class="nm">Faces</span><a href="https://vyd.co/ChaisTheGreatFaces" target="_blank" rel="noopener">vyd.co/ChaisTheGreatFaces &#8599;</a></li>
+            <li><span class="nm">Moment</span><a href="https://vyd.co/ChaisTheGreatMoment" target="_blank" rel="noopener">vyd.co/ChaisTheGreatMoment &#8599;</a></li>
+            <li><span class="nm">Save Me</span><a href="https://vyd.co/ChaisTheGreatSaveMe" target="_blank" rel="noopener">vyd.co/ChaisTheGreatSaveMe &#8599;</a></li>
+            <li><span class="nm">Lost Poyential</span><a href="https://vyd.co/LostPoyential" target="_blank" rel="noopener">vyd.co/LostPoyential &#8599;</a></li>
+            <li><span class="nm">Can’t Be Here</span><a href="https://vyd.co/CantBeHere" target="_blank" rel="noopener">vyd.co/CantBeHere &#8599;</a></li>
+            <li><span class="nm">Can’t Please Everybody</span><a href="https://vyd.co/CantPleaseEverybody" target="_blank" rel="noopener">vyd.co/CantPleaseEverybody &#8599;</a></li>
+            <li><span class="nm">I Just Wanna Know</span><a href="https://vyd.co/ChaisTheGreatIJustWannaKnow" target="_blank" rel="noopener">vyd.co/ChaisTheGreatIJustWannaKnow &#8599;</a></li>
+            <li><span class="nm">Mighty Healthy</span><a href="https://vyd.co/ChaisTheGreatMightyHealthy" target="_blank" rel="noopener">vyd.co/ChaisTheGreatMightyHealthy &#8599;</a></li>
+            <li><span class="nm">Paradise Boardwalk</span><a href="https://vyd.co/ParadiseBoardwalk" target="_blank" rel="noopener">vyd.co/ParadiseBoardwalk &#8599;</a></li>
+            <li><span class="nm">Did You</span><a href="https://vyd.co/ChaisTheGreatDidYou" target="_blank" rel="noopener">vyd.co/ChaisTheGreatDidYou &#8599;</a></li>
+            <li><span class="nm">So High (Mix)</span><a href="https://vyd.co/SoHighMix" target="_blank" rel="noopener">vyd.co/SoHighMix &#8599;</a></li>
+            <li><span class="nm">Killa Season</span><a href="https://vyd.co/KillaSeason" target="_blank" rel="noopener">vyd.co/KillaSeason &#8599;</a></li>
+            <li><span class="nm">Mr Walk Shit Story</span><a href="https://vyd.co/MrWalkShitStory" target="_blank" rel="noopener">vyd.co/MrWalkShitStory &#8599;</a></li>
+            <li><span class="nm">AC State of Mind Freestyle</span><a href="https://vyd.co/AcStateOfMindFreestyle" target="_blank" rel="noopener">vyd.co/AcStateOfMindFreestyle &#8599;</a></li>
+            <li><span class="nm">AC State of Mind</span><a href="https://vyd.co/ChaisTheGreatAcStateOfMindFreestyle" target="_blank" rel="noopener">vyd.co/ChaisTheGreatAcStateOfMindFreestyle &#8599;</a></li>
+            <li><span class="nm">Different</span><a href="https://vyd.co/ChaisTheGreatDifferent" target="_blank" rel="noopener">vyd.co/ChaisTheGreatDifferent &#8599;</a></li>
+            <li><span class="nm">Londyn’s Lullaby Lifetime Instruction</span><a href="https://vyd.co/LondynsLullabyLifetimeInstruction" target="_blank" rel="noopener">vyd.co/LondynsLullabyLifetimeInstruction &#8599;</a></li>
+            <li><span class="nm">Legendary (Prod. by Dova)</span><a href="https://vyd.co/ChaisTheGreatLegendaryProdByDova" target="_blank" rel="noopener">vyd.co/ChaisTheGreatLegendaryProdByDova &#8599;</a></li>
+            <li><span class="nm">Smoking Exotic — Chais The Great, Platinum Vvs</span><a href="https://vyd.co/SmokingExotic" target="_blank" rel="noopener">vyd.co/SmokingExotic &#8599;</a></li>
+            <li><span class="nm">Jordan — Chais The Great x Bad Newz Breezy</span><a href="https://vyd.co/ChaisTheGreatXBadNewzBreezy-LikeImJordan-3_drake_style" target="_blank" rel="noopener">vyd.co/ChaisTheGreatXBadNewzBreezy-LikeImJordan-3_drake_style &#8599;</a></li>
+            <li><span class="nm">Cunnin</span><a href="https://vyd.co/Cunnin" target="_blank" rel="noopener">vyd.co/Cunnin &#8599;</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h3>Albums · 2 links</h3>
+          <ul class="link-rows">
+            <li><span class="nm">The Goat You Just Met — album · home of “Penny For Your Thoughts” and “Cool”</span><a href="https://vyd.co/TheGoatYouJustMet" target="_blank" rel="noopener">vyd.co/TheGoatYouJustMet &#8599;</a></li>
+            <li><span class="nm">Chasing My Idols Titles Volume 2 — album</span><a href="https://vyd.co/ChasingMyIdolsTitlesVolume2" target="_blank" rel="noopener">vyd.co/ChasingMyIdolsTitlesVolume2 &#8599;</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h3>Presaves — The Lost Vaults Lane · 15 links</h3>
+          <ul class="link-rows">
+            <li><span class="nm">Tired!</span><a href="https://vyd.co/ChaisTheGreatTired" target="_blank" rel="noopener">vyd.co/ChaisTheGreatTired &#8599;</a></li>
+            <li><span class="nm">Mislead</span><a href="https://vyd.co/ChaisTheGreatMislead" target="_blank" rel="noopener">vyd.co/ChaisTheGreatMislead &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 1 — NJ ISSSH · The First Days</span><a href="https://vyd.co/TheLostVaultsVol1NjIssshTheFirstDays" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol1NjIssshTheFirstDays &#8599;</a></li>
+            <li><span class="nm">Mr AC</span><a href="https://vyd.co/MrAc" target="_blank" rel="noopener">vyd.co/MrAc &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 2 — RETRO NEW ERA · Summer ’11 Sessions</span><a href="https://vyd.co/TheLostVaultsVol2RetroNewEraSummer11Sessions" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol2RetroNewEraSummer11Sessions &#8599;</a></li>
+            <li><span class="nm">Can I Live</span><a href="https://vyd.co/ChaisTheGreatCanILive" target="_blank" rel="noopener">vyd.co/ChaisTheGreatCanILive &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 3 — SIMPLY A GO · The Feature Run</span><a href="https://vyd.co/TheLostVaultsVol3SimplyAGoTheFeatureRun" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol3SimplyAGoTheFeatureRun &#8599;</a></li>
+            <li><span class="nm">Incredible</span><a href="https://vyd.co/Incredible" target="_blank" rel="noopener">vyd.co/Incredible &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 4 — SO GREATFUL · Fall ’11</span><a href="https://vyd.co/TheLostVaultsVol4SoGreatfulFall11" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol4SoGreatfulFall11 &#8599;</a></li>
+            <li><span class="nm">Shot Caller (Frenchie Freestyle)</span><a href="https://vyd.co/ShotCallerFrenchieFreestyle" target="_blank" rel="noopener">vyd.co/ShotCallerFrenchieFreestyle &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 5 — UNDERGROUND KING · The Rise</span><a href="https://vyd.co/TheLostVaultsVol5UndergroundKingTheRise" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol5UndergroundKingTheRise &#8599;</a></li>
+            <li><span class="nm">Long Way</span><a href="https://vyd.co/ChaisTheGreatLongWay" target="_blank" rel="noopener">vyd.co/ChaisTheGreatLongWay &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 6 — WE ALL MADE IT · Sessions &amp; After</span><a href="https://vyd.co/TheLostVaultsVol6WeAllMadeItSessionsAfter" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol6WeAllMadeItSessionsAfter &#8599;</a></li>
+            <li><span class="nm">Hail Caesar</span><a href="https://vyd.co/HailCaesar" target="_blank" rel="noopener">vyd.co/HailCaesar &#8599;</a></li>
+            <li><span class="nm">The Lost Vaults Vol. 7 — IF I AINT THE BEST THEN WHO IS · The Crown</span><a href="https://vyd.co/TheLostVaultsVol7IfIAintTheBestThenWhoIsTheCrown" target="_blank" rel="noopener">vyd.co/TheLostVaultsVol7IfIAintTheBestThenWhoIsTheCrown &#8599;</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h3>Rizz Burna — Riding in the Same Account · 14 links</h3>
+          <ul class="link-rows">
+            <li><span class="nm">Opp Season</span><a href="https://vyd.co/OppSeason" target="_blank" rel="noopener">vyd.co/OppSeason &#8599;</a></li>
+            <li><span class="nm">Cape May County Diss</span><a href="https://vyd.co/CapeMayCountyDiss" target="_blank" rel="noopener">vyd.co/CapeMayCountyDiss &#8599;</a></li>
+            <li><span class="nm">FakeMay County Diss Pt. 2</span><a href="https://vyd.co/FakemayCountyDissPt2" target="_blank" rel="noopener">vyd.co/FakemayCountyDissPt2 &#8599;</a></li>
+            <li><span class="nm">FakeMay County Diss Pt. 3</span><a href="https://vyd.co/FakemayCountyDissPt3" target="_blank" rel="noopener">vyd.co/FakemayCountyDissPt3 &#8599;</a></li>
+            <li><span class="nm">Demons — Rizz Burna</span><a href="https://vyd.co/RizzBurnaDemons" target="_blank" rel="noopener">vyd.co/RizzBurnaDemons &#8599;</a></li>
+            <li><span class="nm">Ride For Me — Rizz Burna</span><a href="https://vyd.co/RizzBurnaRideForMe" target="_blank" rel="noopener">vyd.co/RizzBurnaRideForMe &#8599;</a></li>
+            <li><span class="nm">The One — Rizz Burna</span><a href="https://vyd.co/RizzBurnaTheOne" target="_blank" rel="noopener">vyd.co/RizzBurnaTheOne &#8599;</a></li>
+            <li><span class="nm">FOH Freestyle</span><a href="https://vyd.co/FohFreestyle" target="_blank" rel="noopener">vyd.co/FohFreestyle &#8599;</a></li>
+            <li><span class="nm">Mic Drop Wars Freestyle</span><a href="https://vyd.co/MicDropWarsFreestyle" target="_blank" rel="noopener">vyd.co/MicDropWarsFreestyle &#8599;</a></li>
+            <li><span class="nm">Shawn Trapp Diss</span><a href="https://vyd.co/ShawnTrappDiss" target="_blank" rel="noopener">vyd.co/ShawnTrappDiss &#8599;</a></li>
+            <li><span class="nm">Your Music Trash — Rizz Burna</span><a href="https://vyd.co/Rizz-YourMusicTrash" target="_blank" rel="noopener">vyd.co/Rizz-YourMusicTrash &#8599;</a></li>
+            <li><span class="nm">Heavy Talk — Rizz X TwanTheDon</span><a href="https://vyd.co/RizzXTwanthedonHeavyTalk" target="_blank" rel="noopener">vyd.co/RizzXTwanthedonHeavyTalk &#8599;</a></li>
+            <li><span class="nm">Grimy — Rizz Burna</span><a href="https://vyd.co/Grimy" target="_blank" rel="noopener">vyd.co/Grimy &#8599;</a></li>
+            <li><span class="nm">Stacy’s Son — Rizz Burna</span><a href="https://vyd.co/StacysSon" target="_blank" rel="noopener">vyd.co/StacysSon &#8599;</a></li>
+          </ul>
+        </div>
+        <div class="link-group">
+          <h3>On Record · 2 entries</h3>
+          <ul class="link-rows">
+            <li><span class="nm">THE GOD NAMES — The Register Speaks — lands Mon 28 Dec 2026 (pre-release destinations live now; full destinations at drop)</span><a href="https://vyd.co/TheGodNamesTheRegisterSpeaks" target="_blank" rel="noopener">Register Speaks smart link — vyd.co/TheGodNamesTheRegisterSpeaks &#8599;</a></li>
+            <li><span class="nm">What We Do</span><span class="pending">PENDING</span></li>
+          </ul>
+        </div>
+      </section>
+      <!-- ================= THE VAULT ================= -->
+      <section id="vault" aria-labelledby="vault-h">
+        <div class="sec-head">
+          <h2 id="vault-h">The <span class="gold">Vault</span></h2>
+          <p>Every visual of the Season in one room &mdash; the fused motion cut, the per-piece cuts, the living frames, all sixteen plates on one wall, and the received source the fire came from.</p>
+          <div class="sec-rule"></div>
+        </div>
+
+        <div class="vault-feature">
+          <img src="assets/img-eb776991f0.jpg" alt="THE SEASON — The Fused Cut, poster plate" style="width:100%;height:auto;display:block"><p class="cap"><span class="t">THE SEASON &mdash; The Fused Cut</span><div class="d">The whole set in motion &mdash; every piece of the Season fused into one film. (Light edition: the fused cut&rsquo;s plate stands here; the full film rides the museum&rsquo;s master edition.)</div></p>
+          <div class="cap"><span class="t">THE SEASON &mdash; The Fused Cut</span><div class="d">The whole set in motion &mdash; every piece of the Season fused into one film.</div></div>
+        </div>
+
+        <h3 class="vault-sub">The Per-Piece Motion Cuts</h3>
+        <div class="motion-grid">
+          <div class="motion-card"><video controls preload="none" poster="assets/img-bc01997a3e.jpg" src="assets/motion-no1-jeweled.mp4"></video><div class="cap"><span class="t">No. 1 &mdash; The Jeweled Headgear</span></div></div>
+          <div class="motion-card"><video controls preload="none" poster="assets/img-94bb5dc288.jpg" src="assets/motion-no2-crown.mp4"></video><div class="cap"><span class="t">No. 2 &mdash; Crown Headgear</span></div></div>
+          <div class="motion-card"><video controls preload="none" poster="assets/img-5fd0a1ad1b.jpg" src="assets/motion-no3-codex.mp4"></video><div class="cap"><span class="t">No. 3 &mdash; Codex Headgear</span></div></div>
+          <div class="motion-card"><video controls preload="none" poster="assets/img-270347cdc6.jpg" src="assets/motion-no4-cubist.mp4"></video><div class="cap"><span class="t">No. 4 &mdash; Cubist Headgear</span></div></div>
+          <div class="motion-card"><video controls preload="none" poster="assets/img-56e4affc4d.jpg" src="assets/motion-no5-mascot.mp4"></video><div class="cap"><span class="t">Piece S &mdash; Mascot Headgear</span></div></div>
+        </div>
+
+        <h3 class="vault-sub">The Living Frames &amp; The Source</h3>
+        <div class="gallery" id="gallery-vault" style="max-width:900px; margin:0 auto"></div>
+
+        <h3 class="vault-sub">All Sixteen Plates &mdash; One Wall</h3>
+        <div class="vault-wall" id="vault-wall"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-inner">
+        <div class="big">8&infin;8</div>
+        <p>THE SEASON &mdash; too short to box with God. A ScrollVerse house: every site a home, every piece preserved. Atlantic City &middot; New York &middot; forever.</p>
+        <div class="foot-links">
+          <a href="https://vyd.co/ChaisTheGreatAcStateOfMindFreestyle" target="_blank" rel="noopener">AC State of Mind &mdash; Smart Link</a>
+          <a href="https://vyd.co/TheGoatYouJustMet" target="_blank" rel="noopener">The Goat You Just Met &mdash; Smart Link</a>
+          <a href="https://youtu.be/hI8A14Qcv68?is=N3Ne8WGsv1nswn6G" target="_blank" rel="noopener">Nas &mdash; N.Y. State of Mind</a>
+          <a href="https://youtu.be/jcdHEfX6iTw?is=rvXuutXIvLGYmwff" target="_blank" rel="noopener">Nas &mdash; It Was Written</a>
+          <a href="#nas-chais">Nas &amp; Chais &mdash; Proceeds Declaration</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Plate viewer">
+      <img id="lb-img" src="assets/img-bc01997a3e.jpg" alt="The Jeweled Headgear" />
+      <div class="lb-cap">
+        <div class="t" id="lb-title"></div>
+        <div class="d" id="lb-desc"></div>
+      </div>
+      <div class="lb-bar">
+        <button type="button" id="lb-prev" aria-label="Previous plate">&larr; Prev</button>
+        <button type="button" id="lb-close">Close</button>
+        <button type="button" id="lb-next" aria-label="Next plate">Next &rarr;</button>
+      </div>
+    </div>
+
+    <script>
+      var FOUNDER = [
+        {src:"assets/img-bc01997a3e.jpg", no:"No. 1 — Founder Original", t:"The Jeweled Headgear", d:"Front-facing in jeweled royal-blue and emerald headgear, the gold 8∞8 plate on the brow, the jeweled pendant on a heavy gold chain — chin up, gaze level. The stance of the set.", alt:"The founder in jeweled blue boxing headgear with the gold 8∞8 brow plate, crystal and golden palace behind him"},
+        {src:"assets/img-94bb5dc288.jpg", no:"No. 2 — In the Basquiat Manner", t:"Crown Headgear", d:"Royal-blue headgear and blue gloves under a great gold crown, the gold 8∞8 across the chest, over a raw cyan, emerald and gold graffiti field of crowns and crosses.", alt:"Basquiat-style portrait of the founder in blue boxing headgear under a gold crown, 8∞8 in gold across his chest"},
+        {src:"assets/img-5fd0a1ad1b.jpg", no:"No. 3 — In the Da Vinci Manner", t:"Codex Headgear", d:"The headgear drawn as a codex study — proportion circles, anatomical studies and mirror-hand annotations on parchment, the 8∞8 signed at the base.", alt:"Da Vinci codex study of the founder in blue boxing headgear, with proportion drawings and anatomical sketches"},
+        {src:"assets/img-270347cdc6.jpg", no:"No. 4 — In the Picasso Manner", t:"Cubist Headgear", d:"Blue headgear with the gold 8∞8 brow plate, faceted gold robe and gloves raised — the whole field shattered into gold, cyan and emerald crystal planes.", alt:"Cubist portrait of the founder in blue boxing headgear with gold 8∞8 brow plate, fractured into crystal planes"},
+        {src:"assets/img-1b28d63eef.jpg", no:"Plate 01", t:"The Court Champion", d:"Gold gloves raised on the court, the court of the Season standing around him.", alt:"The founder as court champion with gold boxing gloves raised, figures of the court around him"},
+        {src:"assets/img-7042150d63.jpg", no:"Plate 02 — Companion Study", t:"Basquiat Falcons", d:"Bare-headed, wrapped fist raised, two golden falcons spread over a gold disc.", alt:"The founder with wrapped fist raised beneath two golden falcons over a gold disc, in the Basquiat manner"},
+        {src:"assets/img-e61d15c141.jpg", no:"Plate 03 — Companion Study", t:"Da Vinci and the Visitor", d:"At the ring corner in the codex manner, beside the violet Visitor.", alt:"The founder at a ring corner in Da Vinci codex style, beside a violet visitor figure"},
+        {src:"assets/img-56e4affc4d.jpg", no:"Piece S — The Surprise", t:"Mascot Headgear", d:"The house mascot — the operator — in royal-blue headgear over his crest, sunglasses on, gold gloves up in guard, before a graffiti wall of crowns and codex figures.", alt:"The house mascot in blue boxing headgear, sunglasses and gold gloves raised, graffiti wall behind"}
+      ];
+      var MUSEUM = [
+        {src:"assets/img-eb776991f0.jpg", no:"Museum 01", t:"The Gallery Wall", d:"The whole Season on one wall — Da Vinci, Picasso and Basquiat in gold frames around Nas's central portrait, the crystal sphere above, the founder and his court enthroned on the steps.", alt:"A museum gallery wall of gold-framed Season portraits around Nas's central portrait, with the founder and his court on marble steps below"},
+        {src:"assets/img-7c52a3f384.jpg", no:"Museum 02", t:"The Pedestal", d:"Nas and the mascot as statues on black marble, the infinity belt at the waist, the 8∞8 plaque at their feet, emerald rope before them.", alt:"Statues of Nas with gold gloves and infinity belt beside the mascot, on a marble pedestal with an 8∞8 plaque"},
+        {src:"assets/img-0225449be2.jpg", no:"Museum 03", t:"Two Kings", d:"Nas and the founder side by side in gold-embroidered robes before the domed hall of the masters — crowns, codex circles and cubist planes behind them, the 8∞8 at the base.", alt:"Double portrait of Nas and the founder in ornate gold robes with crowns and sacred geometry behind them, 8∞8 below"},
+        {src:"assets/img-a3a5b8c1b9.jpg", no:"Museum 04", t:"The Gold Coin", d:"Nas struck as a great gold medallion, falcons at either side, the winged sun above, on a black marble plinth in the pyramid hall.", alt:"A huge gold coin relief portrait of Nas flanked by falcons on a black marble pedestal, 8∞8 on the plinth"},
+        {src:"assets/img-22eec8c833.jpg", no:"Museum 05", t:"The Pharaoh", d:"Nas in the nemes headdress and jeweled collar, Queensbridge and the golden city behind, a great crystal hanging in the sky — Egypt and New York in one frame.", alt:"Portrait of Nas in pharaoh headdress and jeweled collar with a crystal in the sky above a golden city and bridge"},
+        {src:"assets/img-034810b3be.jpg", no:"Museum 06", t:"Picasso, Framed", d:"The cubist headgear portrait hung in its gold frame — the fracture held still, the 8∞8 plate on the brow.", alt:"The cubist boxing headgear portrait in an ornate gold frame on a dark museum wall"},
+        {src:"assets/img-ed885de711.jpg", no:"Museum 07", t:"Da Vinci Study, Framed", d:"The codex headgear study in its gold frame — profile, proportion man, ear and glove studies around the central face.", alt:"The Da Vinci codex headgear study in a gold frame, with profile and anatomical studies"},
+        {src:"assets/img-354d228c63.jpg", no:"Museum 08", t:"Basquiat on the Wall", d:"The crown headgear painting at full museum scale, two visitors standing before it — the Season at the size it was made for.", alt:"The large Basquiat-style crown headgear painting in a gold frame on a museum wall, two visitors looking up at it"}
+      ];
+      var COINS = [
+        {src:"assets/img-d9caea0eed.png", no:"Coin 1", t:"The Jeweled Headgear", alt:"Gold coin reverse for piece 1, the Jeweled Headgear"},
+        {src:"assets/img-70f87338c8.png", no:"Coin 2", t:"Crown Headgear", alt:"Gold coin reverse for piece 2, Crown Headgear"},
+        {src:"assets/img-250a3b3b72.png", no:"Coin 3", t:"Codex Headgear", alt:"Gold coin reverse for piece 3, Codex Headgear"},
+        {src:"assets/img-6c21e9f03e.png", no:"Coin 4", t:"Cubist Headgear", alt:"Gold coin reverse for piece 4, Cubist Headgear"},
+        {src:"assets/img-90961d93f1.png", no:"Coin S — Surprise", t:"Mascot Headgear", alt:"Gold coin reverse for the surprise piece, Mascot Headgear"}
+      ];
+
+      var allPlates = [];
+      function renderGallery(elId, items){
+        var el = document.getElementById(elId);
+        items.forEach(function(it){
+          var idx = allPlates.length; allPlates.push(it);
+          var fig = document.createElement("figure"); fig.className = "plate";
+          fig.innerHTML = '<button type="button" aria-label="View ' + it.t + ' large"><img loading="lazy" src="' + it.src + '" alt="' + it.alt + '"></button>' +
+            '<figcaption><span class="no">' + it.no + '</span><span class="t">' + it.t + '</span><span class="d">' + it.d + '</span></figcaption>';
+          fig.querySelector("button").addEventListener("click", function(){ openLB(idx); });
+          el.appendChild(fig);
+        });
+      }
+      var VAULT_EXTRA = [
+        {src:"assets/img-09daf4bbbc.jpg", no:"Living Frame", t:"The Pharaoh, Alive", d:"The animated frame of the Pharaoh plate — the gold burning, the crystal lit, the city breathing behind him.", alt:"Animated-frame still of Nas as the Pharaoh in gold and black nemes headdress, crystal glowing above the golden city"},
+        {src:"assets/img-5c79adf1a1.jpg", no:"Living Frame", t:"The Gallery Wall, Alive", d:"The animated frame of the museum wall — every frame lit gold, the court alive on the steps.", alt:"Animated-frame still of the glowing gold gallery wall with Nas's central portrait and the court on the steps"},
+        {src:"assets/img-e9f8cd452f.jpg", no:"Received Source", t:"The Season of Nasir — The Source Frame", d:"The exhibit's received source, shown as received: the painting of Nas in the blue headgear — 'YOUR ARMS TOO SHORT TO BOX WITH GOD' on the patch — by Justice Graham. The fire the Season was struck from; the set takes the fire and carries it in the founder's and the house's own plates above.", alt:"Photograph of the painting The Season of Nasir by Justice Graham: Nas in blue boxing headgear with the words Your arms too short to box with God on the patch"}
+      ];
+      renderGallery("gallery-founder", FOUNDER);
+      renderGallery("gallery-museum", MUSEUM);
+      renderGallery("gallery-vault", VAULT_EXTRA);
+
+      var wall = document.getElementById("vault-wall");
+      FOUNDER.concat(MUSEUM).forEach(function(it, i){
+        var b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "View " + it.t + " large");
+        b.innerHTML = '<img loading="lazy" src="' + it.src + '" alt="' + it.alt + '">';
+        b.addEventListener("click", function(){ openLB(i); });
+        wall.appendChild(b);
+      });
+
+      var coinEl = document.getElementById("coins");
+      COINS.forEach(function(c){
+        var d = document.createElement("div"); d.className = "coin";
+        d.innerHTML = '<img loading="lazy" src="' + c.src + '" alt="' + c.alt + '"><div class="no">' + c.no + '</div><div class="t">' + c.t + '</div>';
+        coinEl.appendChild(d);
+      });
+
+      var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"),
+          lbT = document.getElementById("lb-title"), lbD = document.getElementById("lb-desc"), cur = 0;
+      function openLB(i){
+        cur = i; var it = allPlates[i];
+        lbImg.src = it.src; lbImg.alt = it.alt; lbT.textContent = it.no + " — " + it.t; lbD.textContent = it.d;
+        lb.classList.add("open"); document.body.style.overflow = "hidden";
+      }
+      function closeLB(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+      function step(n){ openLB((cur + n + allPlates.length) % allPlates.length); }
+      document.getElementById("lb-close").addEventListener("click", closeLB);
+      document.getElementById("lb-prev").addEventListener("click", function(){ step(-1); });
+      document.getElementById("lb-next").addEventListener("click", function(){ step(1); });
+      lb.addEventListener("click", function(e){ if(e.target === lb) closeLB(); });
+      document.addEventListener("keydown", function(e){
+        if(!lb.classList.contains("open")) return;
+        if(e.key === "Escape") closeLB();
+        if(e.key === "ArrowLeft") step(-1);
+        if(e.key === "ArrowRight") step(1);
+      });
+    </script>
+  </body>
+</html>
